@@ -175,7 +175,7 @@ function Register() {
           <div className="h-px bg-white/10 flex-1"></div>
         </motion.div>
 
-        <a href="http://localhost:3000/api/auth/google">
+        <a href={`${import.meta.env.VITE_API_URL || ""}/api/auth/google`}>
           <motion.button
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
