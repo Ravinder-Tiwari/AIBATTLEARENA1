@@ -9,7 +9,7 @@ import { authUser } from "../middleware/auth.middleware.js";
 const authRouter = Router()
 
 authRouter.post("/register", registerUser)
-authRouter.post("/login",authUser, loginUser)
+authRouter.post("/login", loginUser)
 
 authRouter.get(
   "/google",
@@ -21,7 +21,7 @@ authRouter.get(
   "/google/callback",
   passport.authenticate("google", {
     session: false,
-    failureRedirect: "http://localhost:5173/login",
+    failureRedirect: (process.env.FRONTEND_URL || "") + "/login",
   }),
   googleCallback
 );
