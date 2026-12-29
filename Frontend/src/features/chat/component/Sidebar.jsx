@@ -210,12 +210,7 @@ export default function Sidebar({
                   <LogOut className="w-4 h-4" />
                 </button>
               </div>
-            ) : (
-              <div className="flex flex-col gap-2">
-                <Link to="/login" className={`w-full py-2 text-center rounded-lg text-sm font-medium transition-colors border ${theme === 'dark' ? 'border-white/20 text-white hover:bg-white/10' : 'border-slate-300 text-slate-800 hover:bg-slate-100'}`}>Log in</Link>
-                <Link to="/register" className={`w-full py-2 text-center rounded-lg text-sm font-medium transition-colors ${theme === 'dark' ? 'bg-white text-black hover:bg-white/90' : 'bg-slate-900 text-white hover:bg-slate-800'}`}>Sign up</Link>
-              </div>
-            )}
+            ) : null}
           </div>
         </div>
       </motion.aside>

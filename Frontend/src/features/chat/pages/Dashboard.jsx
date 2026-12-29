@@ -119,10 +119,10 @@ function Dashboard() {
           />
 
           <div className="flex-1 flex flex-col p-4 sm:p-8 overflow-hidden">
-            <div className={`flex-1 overflow-y-auto custom-scrollbar w-full border-2 rounded-[2.5rem] ${theme === 'dark' ? 'bg-[#0a0a0a] border-white/10' : 'bg-[#fcfcfc] border-slate-300'}`}>
-              <div className="max-w-5xl mx-auto px-6 py-12 space-y-12 pb-32">
+            <div className={`flex-1 overflow-y-auto custom-scrollbar w-full ${theme === 'dark' ? 'bg-[#0a0a0a]' : 'bg-[#fcfcfc]'}`}>
+              <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8 pb-32">
                 
-                {currentMessages.length === 0 && <EmptyState theme={theme} user={user} />}
+                {currentMessages.length === 0 && !isLoading && <EmptyState theme={theme} user={user} />}
 
                 {currentMessages.map((msg, idx) => (
                   <ChatMessage key={idx} msg={msg} idx={idx} theme={theme} />

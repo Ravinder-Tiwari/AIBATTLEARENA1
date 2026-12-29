@@ -12,11 +12,12 @@ export default function MessageInput({
   handleFileChange,
   user
 }) {
+  const { loading: authLoading } = useSelector(state => state.auth || {});
   return (
     <footer className="p-4 sm:p-6 pb-8">
       <div className="max-w-5xl mx-auto relative flex flex-col items-center">
         
-        {!user ? (
+        {authLoading && !user ? null : !user ? (
           <div className={`w-full flex flex-col items-center justify-center p-6 rounded-3xl shadow-lg border transition-all ${theme === 'dark' ? 'bg-[#111] border-white/10' : 'bg-white border-slate-200'}`}>
             <h3 className={`text-lg font-bold mb-2 ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>Log in to start chatting</h3>
             <p className={`text-sm mb-6 ${theme === 'dark' ? 'text-white/60' : 'text-slate-500'}`}>You need an account to use the AI Arena.</p>
