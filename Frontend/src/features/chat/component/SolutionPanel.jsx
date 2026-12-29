@@ -39,9 +39,9 @@ export default function SolutionPanel({ title, content, score, reasoning, icon, 
   };
 
   return (
-    <div className={`flex flex-col h-full transition-colors group/panel ${theme === 'dark' ? 'hover:bg-white/[0.02]' : 'hover:bg-slate-50/50'}`}>
-      <div className="p-8 flex-1">
-        <div className="flex items-center justify-between mb-8">
+    <div className={`flex flex-col h-full min-w-0 transition-colors group/panel ${theme === 'dark' ? 'hover:bg-white/[0.02]' : 'hover:bg-slate-50/50'}`}>
+      <div className="p-6 flex-1 min-w-0">
+        <div className="flex items-center justify-between mb-5">
           <h4 className="flex items-center gap-3">
             <span className={`w-8 h-8 rounded-xl flex items-center justify-center text-[11px] font-bold border ${theme === 'dark' ? 'bg-white/5 text-white/40 border-white/5' : 'bg-slate-100 text-slate-400 border-slate-200'}`}>{icon}</span>
             <span className={`text-[10px] font-bold tracking-[0.2em] uppercase ${theme === 'dark' ? 'text-white/40' : 'text-slate-400'}`}>{title}</span>
@@ -51,7 +51,7 @@ export default function SolutionPanel({ title, content, score, reasoning, icon, 
           </div>
         </div>
         
-        <div className={`prose prose-sm max-w-none ${theme === 'dark' ? 'prose-invert' : 'prose-slate'}`}>
+        <div className={`prose prose-sm max-w-none break-words overflow-hidden ${theme === 'dark' ? 'prose-invert' : 'prose-slate'}`}>
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             components={{
@@ -64,7 +64,7 @@ export default function SolutionPanel({ title, content, score, reasoning, icon, 
                     </div>
                   );
                 }
-                return <p className={`leading-relaxed font-light ${theme === 'dark' ? 'text-white/60' : 'text-slate-600'}`}>{children}</p>;
+                return <p className={`leading-relaxed break-words ${theme === 'dark' ? 'text-white/85' : 'text-slate-700'}`}>{children}</p>;
               },
               code({ inline, className, children, ...props }) {
                 const match = /language-(\w+)/.exec(className || '');
