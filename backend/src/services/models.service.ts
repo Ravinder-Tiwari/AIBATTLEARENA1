@@ -9,9 +9,10 @@ export const geminiModel = new ChatGoogle({
 });
 
 
-export const mistralModel = new ChatMistralAI({
-  apiKey: appConfig.MISTRAL_API_KEY,
-  model: "mistral-medium-latest",
+// Fallback to Gemini because Mistral API key has no billing budget (402)
+export const mistralModel = new ChatGoogle({
+  apiKey: appConfig.GOOGLE_API_KEY,
+  model: "gemini-flash-latest",
 });
 
 export const cohereModel = new ChatCohere({

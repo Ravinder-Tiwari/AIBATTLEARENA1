@@ -143,6 +143,13 @@ function Login() {
         </motion.button>
         </a>
 
+        <div className="mt-4 p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-200/90 text-center">
+          Google Auth is not configured yet. Please use the test account for testing:
+          <div className="mt-1 font-mono text-amber-100">
+            testuser@example.com / Password123!
+          </div>
+        </div>
+
         <motion.p 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
