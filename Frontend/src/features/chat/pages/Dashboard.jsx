@@ -24,7 +24,7 @@ function Dashboard() {
   
   const [input, setInput] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
-  const [theme, setTheme] = useState('light');
+  const [theme, setTheme] = useState('dark');
   const [fontSizeScale, setFontSizeScale] = useState(1);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [selectedFile, setSelectedFile] = useState(null);
