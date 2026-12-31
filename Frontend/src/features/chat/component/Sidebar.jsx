@@ -64,12 +64,12 @@ export default function Sidebar({
         <div className="p-4 flex flex-col h-full w-[280px]">
           {/* Top Icons */}
           <div className="flex items-center justify-between mb-6 px-2">
-            <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-orange-500 text-white">
+            <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-[0_0_15px_rgba(99,102,241,0.4)]">
               <Bot className="w-5 h-5" />
             </div>
             <button 
               onClick={() => setSidebarOpen(false)} 
-              className={`p-1.5 rounded-md border transition-colors ${theme === 'dark' ? 'border-orange-500/50 text-orange-500 hover:bg-orange-500/10' : 'border-orange-400 text-orange-500 hover:bg-orange-50'}`}
+              className={`p-1.5 rounded-md border transition-colors ${theme === 'dark' ? 'border-indigo-500/40 text-indigo-400 hover:bg-indigo-500/10' : 'border-indigo-400 text-indigo-500 hover:bg-indigo-50'}`}
             >
               <PanelLeftClose className="w-4 h-4" />
             </button>
@@ -81,7 +81,7 @@ export default function Sidebar({
               onClick={startNewChat}
               className={`w-full py-2 px-4 rounded-xl border-2 font-medium text-sm transition-all ${theme === 'dark' ? 'border-white/20 text-white hover:bg-white/5' : 'border-slate-300 text-slate-800 hover:bg-slate-100'}`}
             >
-              New chat {currentProjectId && <span className="text-orange-500 ml-1 opacity-80 text-[10px]">(in project)</span>}
+              New chat {currentProjectId && <span className="text-indigo-400 ml-1 opacity-90 text-[10px]">(in project)</span>}
             </button>
           </div>
 
@@ -93,7 +93,7 @@ export default function Sidebar({
               placeholder="Search chat" 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className={`w-full pl-9 pr-3 py-1.5 bg-transparent text-sm outline-none transition-all border-b ${theme === 'dark' ? 'text-white border-white/10 focus:border-orange-500' : 'text-slate-800 border-slate-200 focus:border-orange-500'} placeholder:text-current placeholder:opacity-50`} 
+              className={`w-full pl-9 pr-3 py-1.5 bg-transparent text-sm outline-none transition-all border-b ${theme === 'dark' ? 'text-white border-white/10 focus:border-indigo-500' : 'text-slate-800 border-slate-200 focus:border-indigo-500'} placeholder:text-current placeholder:opacity-50`} 
             />
           </div>
 
@@ -116,7 +116,18 @@ export default function Sidebar({
                 />
               ) : (
                 <button 
-                  onClick={() => setIsCreatingProject(true)}
+                  onClick={() => {
+                    if (!user) {
+                      const el = document.getElementById('login-prompt-box');
+                      if (el) {
+                        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        el.classList.add('ring-2', 'ring-indigo-500', 'shadow-[0_0_30px_rgba(99,102,241,0.5)]');
+                        setTimeout(() => el.classList.remove('ring-2', 'ring-indigo-500', 'shadow-[0_0_30px_rgba(99,102,241,0.5)]'), 1500);
+                      }
+                      return;
+                    }
+                    setIsCreatingProject(true);
+                  }}
                   className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors mb-2 ${theme === 'dark' ? 'text-white/60 hover:text-white hover:bg-white/5' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'}`}
                 >
                   <Plus className="w-4 h-4" /> New Project
@@ -128,7 +139,7 @@ export default function Sidebar({
                   <div key={project.id} className="flex flex-col">
                     <button 
                       onClick={() => handleSetCurrentProject(currentProjectId === project.id ? null : project.id)}
-                      className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-all ${currentProjectId === project.id ? (theme === 'dark' ? 'bg-orange-500/10 text-orange-500' : 'bg-orange-50 text-orange-600') : (theme === 'dark' ? 'text-white/60 hover:bg-white/5' : 'text-slate-600 hover:bg-slate-200/50')}`}
+                      className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-all ${currentProjectId === project.id ? (theme === 'dark' ? 'bg-indigo-500/15 text-indigo-300 border border-indigo-500/30' : 'bg-indigo-50 text-indigo-600') : (theme === 'dark' ? 'text-white/60 hover:bg-white/5' : 'text-slate-600 hover:bg-slate-200/50')}`}
                     >
                       <Folder className={`w-4 h-4 shrink-0 transition-transform ${currentProjectId === project.id ? 'scale-110' : ''}`} />
                       <span className="truncate font-medium flex-1 text-left">{project.name}</span>
@@ -141,7 +152,7 @@ export default function Sidebar({
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: 'auto', opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
-                          className="overflow-hidden ml-4 pl-2 border-l border-orange-500/20 mt-1 space-y-0.5"
+                          className="overflow-hidden ml-4 pl-2 border-l border-indigo-500/25 mt-1 space-y-0.5"
                         >
                           {filteredHistory
                             .filter(chat => chat.projectId === project.id)

@@ -8,22 +8,24 @@ export default function EmptyState({ theme, user }) {
     <motion.div 
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="flex flex-col items-center justify-center text-center pt-20"
+      className="flex flex-col items-center justify-between h-full text-center pt-4 pb-0"
     >
-      <h1 className={`text-5xl md:text-6xl font-bold tracking-tight mb-2 bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-violet-400 to-blue-500 drop-shadow-[0_0_20px_rgba(99,102,241,0.35)]`}>
-        Hello {displayName} 👋
-      </h1>
-      <h2 className={`text-4xl md:text-5xl font-bold tracking-tight mb-12 ${theme === 'dark' ? 'text-slate-300/60' : 'text-slate-400'}`}>
-        How can I help you today?
-      </h2>
+      <div>
+        <h1 className={`text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-2 bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-violet-400 to-blue-500 drop-shadow-[0_0_20px_rgba(99,102,241,0.35)]`}>
+          Hello {displayName} 👋
+        </h1>
+        <h2 className={`text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight ${theme === 'dark' ? 'text-slate-300/60' : 'text-slate-400'}`}>
+          How can I help you today?
+        </h2>
+      </div>
       
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-4xl mt-8">
+      <div className="hidden min-[1052px]:grid grid-cols-3 gap-4 w-full max-w-4xl">
         {[
-          { icon: Globe, title: "What's Happen in 24 hours? 🌍", desc: "See what's been happening in the world over the last 24 hours" },
-          { icon: Zap, title: "Stock market update 📈", desc: "See what's happening in the stock market in real time" },
-          { icon: FileText, title: "Deep economic research 🧠", desc: "See research from experts that we have simplified" }
+          { icon: Globe, title: "Compare Reasoning & Logic 🧠", desc: "Test how different LLM models solve complex reasoning prompts side by side" },
+          { icon: Zap, title: "Evaluate Speed & Accuracy ⚡", desc: "Benchmark response quality, clarity, and judge scores across models" },
+          { icon: FileText, title: "Benchmark Code & Analysis 💻", desc: "Compare technical explanations, code output, and structured solutions" }
         ].map((item, i) => (
-          <button key={i} className={`flex flex-col text-left p-6 rounded-[2rem] border transition-all group ${theme === 'dark' ? 'bg-gradient-to-br from-[#0b0b14] via-[#101020] to-[#16162d] border-indigo-500/25 hover:border-indigo-400/60 shadow-[0_0_25px_rgba(79,70,229,0.12)] hover:shadow-[0_0_30px_rgba(99,102,241,0.28)]' : 'bg-gradient-to-br from-indigo-50 to-violet-50 border-indigo-100 shadow-sm hover:shadow-md'}`}>
+          <button key={i} className={`flex flex-col text-left p-4 rounded-2xl border backdrop-blur-md transition-all group ${theme === 'dark' ? 'bg-black/25 border-white/10 hover:border-indigo-400/50 hover:bg-white/[0.06] shadow-[0_8px_32px_rgba(0,0,0,0.35)]' : 'bg-white/70 border-indigo-100 shadow-sm hover:shadow-md'}`}>
             <div className={`p-3 rounded-xl mb-4 inline-flex shadow-sm ${theme === 'dark' ? 'bg-indigo-500/20 text-indigo-400 ring-1 ring-indigo-400/30' : 'bg-gradient-to-br from-indigo-500 to-violet-600 text-white'}`}>
               <item.icon className="w-5 h-5" />
             </div>
