@@ -51,7 +51,7 @@
 
             callback(null, false)
         },
-        methods: ["GET", "POST"],
+        methods: ["GET", "POST", "PATCH", "DELETE"],
         credentials: true
     }))
     app.use(express.json())

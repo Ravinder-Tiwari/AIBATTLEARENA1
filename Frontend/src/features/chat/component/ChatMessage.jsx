@@ -5,7 +5,7 @@ import remarkGfm from 'remark-gfm';
 import MessageCard from './MessageCard';
 import CodeBlock from './CodeBlock';
 
-export default function ChatMessage({ msg, idx, theme }) {
+export default function ChatMessage({ msg, idx, theme, chatId, onVote }) {
   let aiData = null;
   let isJson = false;
 
@@ -35,7 +35,13 @@ export default function ChatMessage({ msg, idx, theme }) {
       ) : (
         <div className="w-full mb-8">
           {isJson ? (
-            <MessageCard data={aiData} theme={theme} />
+            <MessageCard
+              data={aiData}
+              theme={theme}
+              messageId={msg.id}
+              chatId={chatId}
+              onVote={onVote}
+            />
           ) : (
             <div className="flex gap-4 w-full">
               <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-1 ${theme === 'dark' ? 'bg-white/10 text-white/60' : 'bg-slate-100 text-slate-500'}`}>

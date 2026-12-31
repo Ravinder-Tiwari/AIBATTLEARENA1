@@ -11,10 +11,11 @@ import Header from '../component/Header';
 import EmptyState from '../component/EmptyState';
 import MessageInput from '../component/MessageInput';
 import ChatMessage from '../component/ChatMessage';
+import BattleArena3D from '../component/BattleArena3D';
 import { useNavigate } from 'react-router';
 
 function Dashboard() {
-  const { handleChat, handleGetMyChats, handleGetMessages, handleCreateProject, handleSetCurrentProject } = useChat();
+  const { handleChat, handleVote, handleLoadModels, handleGetMyChats, handleGetMessages, handleCreateProject, handleSetCurrentProject } = useChat();
   const { handleGetMyProfile, handleLogout } = useAuth();
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -25,8 +26,7 @@ function Dashboard() {
   const [input, setInput] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [theme, setTheme] = useState('dark');
-  const [fontSizeScale, setFontSizeScale] = useState(1);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(() => window.innerWidth >= 768);
   const [selectedFile, setSelectedFile] = useState(null);
 
   const historyList = Object.values(chats).sort((a, b) => new Date(b.lastUpdated) - new Date(a.lastUpdated));
@@ -35,15 +35,22 @@ function Dashboard() {
   );
   const currentMessages = currentChatId && chats[currentChatId] ? chats[currentChatId].messages : [];
 
-  const increaseFontSize = () => setFontSizeScale(prev => Math.min(prev + 0.1, 1.5));
-  const decreaseFontSize = () => setFontSizeScale(prev => Math.max(prev - 0.1, 0.8));
+  const handleShare = async () => {
+    const shareText = currentMessages.length > 0
+      ? currentMessages.map(m => `${m.role === 'user' ? 'You' : 'AI'}: ${m.content}`).join('\n\n')
+      : window.location.href;
+    if (navigator.clipboard) {
+      await navigator.clipboard.writeText(shareText);
+    }
+  };
 
   const endRef = useRef(null);
   const fileInputRef = useRef(null);
 
   useEffect(() => {
-    handleGetMyProfile();
-    handleGetMyChats();
+    handleGetMyProfile().catch(() => {});
+    handleGetMyChats().catch(() => {});
+    handleLoadModels().catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -83,7 +90,7 @@ function Dashboard() {
 
   return (
     <div className={`flex h-screen items-center justify-center transition-colors duration-300 ${theme === 'dark' ? 'bg-[#111]' : 'bg-[#e5e5e5]'}`}>
-      <div className={`flex w-full h-full shadow-2xl overflow-hidden relative ${theme === 'dark' ? 'bg-black text-white' : 'bg-white text-slate-900'} font-sans`} style={{ fontSize: `${16 * fontSizeScale}px` }}>
+      <div className={`flex w-full h-full shadow-2xl overflow-hidden relative ${theme === 'dark' ? 'bg-black text-white' : 'bg-white text-slate-900'} font-sans`}>
 
         <Sidebar 
           theme={theme}
@@ -105,27 +112,92 @@ function Dashboard() {
 
         {/* Main Content */}
         <main className="flex-1 flex flex-col relative min-w-0 z-10 w-full overflow-hidden">
+          {/* Background LLM Battle Animation */}
+          {theme === 'dark' && (
+            <div className="pointer-events-none absolute inset-0 overflow-hidden z-0">
+              <BattleArena3D />
+              {/* Model A Energy Orb (Indigo/Blue) */}
+              <motion.div
+                animate={{
+                  x: ['-10%', '12%', '-10%'],
+                  y: ['-5%', '8%', '-5%'],
+                  scale: [1, 1.18, 1],
+                }}
+                transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+                className="absolute -left-24 top-1/4 w-[420px] h-[420px] rounded-full bg-indigo-600/20 blur-[120px]"
+              />
+              {/* Model B Energy Orb (Violet/Purple) */}
+              <motion.div
+                animate={{
+                  x: ['10%', '-12%', '10%'],
+                  y: ['5%', '-8%', '5%'],
+                  scale: [1.15, 0.95, 1.15],
+                }}
+                transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+                className="absolute -right-24 bottom-1/4 w-[420px] h-[420px] rounded-full bg-violet-600/20 blur-[120px]"
+              />
+              {/* Center Clash Pulse */}
+              <motion.div
+                animate={{
+                  opacity: [0.08, 0.28, 0.08],
+                  scale: [0.85, 1.35, 0.85],
+                }}
+                transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[260px] h-[260px] rounded-full bg-blue-500/20 blur-[90px]"
+              />
+              {/* Model A Energy Beam (Left -> Center) */}
+              <motion.div
+                animate={{
+                  x: ['-100%', '45%'],
+                  opacity: [0, 0.6, 0],
+                }}
+                transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
+                className="absolute top-[42%] left-0 w-1/2 h-[2px] bg-gradient-to-r from-transparent via-indigo-400 to-cyan-300 blur-[1px]"
+              />
+              {/* Model B Energy Beam (Right -> Center) */}
+              <motion.div
+                animate={{
+                  x: ['100%', '-45%'],
+                  opacity: [0, 0.6, 0],
+                }}
+                transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
+                className="absolute top-[58%] right-0 w-1/2 h-[2px] bg-gradient-to-l from-transparent via-violet-400 to-fuchsia-400 blur-[1px]"
+              />
+              {/* Center Shockwave Ring */}
+              <motion.div
+                animate={{
+                  scale: [0.2, 2.2],
+                  opacity: [0.35, 0],
+                }}
+                transition={{ duration: 2.8, repeat: Infinity, ease: 'easeOut', delay: 1.2 }}
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full border border-indigo-400/30"
+              />
+            </div>
+          )}
           
           <Header 
             theme={theme}
             setTheme={setTheme}
             sidebarOpen={sidebarOpen}
             setSidebarOpen={setSidebarOpen}
-            decreaseFontSize={decreaseFontSize}
-            increaseFontSize={increaseFontSize}
-            logout ={
-              handleLogout
-            }
+            onShare={handleShare}
           />
 
           <div className="flex-1 flex flex-col p-4 sm:p-8 overflow-hidden">
-            <div className={`flex-1 overflow-y-auto custom-scrollbar w-full ${theme === 'dark' ? 'bg-[#0a0a0a]' : 'bg-[#fcfcfc]'}`}>
-              <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8 pb-32">
+            <div className={`flex-1 w-full ${currentMessages.length === 0 && !isLoading ? 'overflow-y-auto md:overflow-hidden flex items-center justify-center' : 'overflow-y-auto custom-scrollbar'} ${theme === 'dark' ? 'bg-black' : 'bg-white'}`}>
+              <div className={`max-w-6xl mx-auto px-4 sm:px-6 w-full ${currentMessages.length === 0 && !isLoading ? 'h-full py-2' : 'py-8 space-y-8 pb-32'}`}>
                 
                 {currentMessages.length === 0 && !isLoading && <EmptyState theme={theme} user={user} />}
 
                 {currentMessages.map((msg, idx) => (
-                  <ChatMessage key={idx} msg={msg} idx={idx} theme={theme} />
+                  <ChatMessage
+                    key={msg.id || idx}
+                    msg={msg}
+                    idx={idx}
+                    theme={theme}
+                    chatId={currentChatId}
+                    onVote={handleVote}
+                  />
                 ))}
 
                 {isLoading && (
